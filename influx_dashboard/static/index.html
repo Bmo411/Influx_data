@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LoRa Influx Monitor</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">InfluxDB realtime</p>
+          <h1>LoRa Influx Monitor</h1>
+        </div>
+        <div class="connection" id="connectionState">
+          <span class="dot pending"></span>
+          <span id="connectionText">Conectando</span>
+        </div>
+      </header>
+
+      <section class="control-band" aria-label="Filtros">
+        <label>
+          Rango
+          <select id="windowSelect">
+            <option value="-5m">5 min</option>
+            <option value="-15m" selected>15 min</option>
+            <option value="-1h">1 h</option>
+            <option value="-6h">6 h</option>
+            <option value="-24h">24 h</option>
+          </select>
+        </label>
+        <label>
+          Grafica
+          <select id="chartField"></select>
+        </label>
+        <label>
+          Planta
+          <input id="plantFilter" type="text" placeholder="todas">
+        </label>
+        <label>
+          Hub
+          <input id="hubFilter" type="text" placeholder="todos">
+        </label>
+        <label>
+          Node
+          <input id="nodeFilter" type="text" placeholder="todos">
+        </label>
+        <button id="applyButton" type="button">Actualizar</button>
+      </section>
+
+      <section class="field-band" id="fieldBand" aria-label="Campos"></section>
+
+      <section class="status-grid" aria-label="Resumen">
+        <article class="metric-card">
+          <span>Ultimo punto</span>
+          <strong id="lastPoint">--</strong>
+        </article>
+        <article class="metric-card">
+          <span>Filas</span>
+          <strong id="rowCount">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Puntos/min</span>
+          <strong id="rateCount">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Nodes activos</span>
+          <strong id="nodeCount">0</strong>
+        </article>
+        <article class="metric-card danger-card">
+          <span>Alarmas</span>
+          <strong id="alarmCount">0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <article class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Serie seleccionada</p>
+              <h2 id="chartTitle">go</h2>
+            </div>
+            <span id="updatedAt">--</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="trendChart" width="1200" height="440"></canvas>
+          </div>
+        </article>
+
+        <article class="panel nodes-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Estado por node</p>
+              <h2>Ultima muestra</h2>
+            </div>
+          </div>
+          <div class="table-wrap compact">
+            <table>
+              <thead>
+                <tr>
+                  <th>Node</th>
+                  <th>Edad</th>
+                  <th>go</th>
+                  <th>ls</th>
+                  <th>run</th>
+                  <th>alm</th>
+                </tr>
+              </thead>
+              <tbody id="nodesBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Datos recientes</p>
+            <h2>Ultimas filas recibidas</h2>
+          </div>
+          <span id="sourceLabel">--</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiempo</th>
+                <th>Planta</th>
+                <th>Hub</th>
+                <th>Node</th>
+                <th>go</th>
+                <th>ls</th>
+                <th>ss</th>
+                <th>run</th>
+                <th>alm</th>
+                <th>packet</th>
+                <th>event</th>
+              </tr>
+            </thead>
+            <tbody id="latestBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="error-banner" id="errorBanner" hidden></div>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
